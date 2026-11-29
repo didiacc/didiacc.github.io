@@ -151,34 +151,16 @@
     details.insertAdjacentHTML('beforeend', '<div class="q" id="d' + i + '" hidden><label class="q-title" for="dt' + i + '">' + esc(s.title) + '</label><p class="hint">' + esc(s.hint) + '</p><textarea id="dt' + i + '" placeholder="' + esc(s.ph) + '"></textarea></div>');
   });
 
-  // 帳務整理：用選擇題問量、加購和發票，對應收支整理的級距
-  var acct = {
-    vol: ['30 筆內', '50 筆內', '100 筆內', '200 筆內', '300 筆內', '300 筆以上', '不確定'],
-    addon: ['平台逐筆對帳（電商平台、金流、發票）', '待收款、待付款追蹤', '支票追蹤', '代墊款與借支追蹤', '合約追蹤', '借款追蹤', '跟上一期比', '分開看（門市、平台等）', '協助開立電子發票'],
-    invto: ['公司', '消費者', '都有', '不確定']
-  };
-  var KEYS = 'ABCDEFGHIJ';
-  function radios(nm, opts) { return opts.map(function (o, k) { return '<label class="opt"><input type="radio" name="' + nm + '" value="' + esc(o) + '"><span class="key">' + KEYS[k] + '</span><span>' + esc(o) + '</span></label>'; }).join(''); }
-  function boxes(nm, opts) { return opts.map(function (o) { return '<label class="opt"><input type="checkbox" name="' + nm + '" value="' + esc(o) + '"><span class="box"></span><span>' + esc(o) + '</span></label>'; }).join(''); }
+  // 帳務整理：只問每月筆數，對應收支整理的級距
+  var VOL = ['30 筆內', '50 筆內', '100 筆內', '200 筆內', '300 筆內', '300 筆以上', '不確定'];
   document.getElementById('d0').insertAdjacentHTML('beforebegin', '<div id="d0-more" hidden>' +
-    '<div class="q"><p class="q-title">帳務整理｜每月收款＋付款大約幾筆？（單選）</p><p class="hint">同一筆收款或付款算一筆；不確定也沒關係</p>' + radios('vol', acct.vol) + '</div>' +
-    '<div class="q"><p class="q-title">帳務整理｜除了收支整理和銀行對帳，還想加哪些？（可複選，選填）</p>' + boxes('addon', acct.addon) + '</div>' +
-    '<div class="q"><label class="q-title" for="plat">帳務整理｜有在用哪些平台？（選填）</label><p class="hint">電商平台、金流、外送平台等</p><input type="text" id="plat" placeholder="例如：蝦皮、綠界、LINE Pay"></div>' +
-    '<div class="q"><label class="q-title" for="einv">帳務整理｜電子發票在哪家加值中心開？（選填）</label><input type="text" id="einv" placeholder="例如：綠界、關貿；沒有或不確定可留白"></div>' +
-    '<div class="q"><p class="q-title">帳務整理｜發票主要開給誰？（單選，選填）</p>' + radios('invto', acct.invto) + '</div>' +
-    '</div>');
+    '<div class="q"><p class="q-title">帳務整理｜每月收款＋付款大約幾筆？（單選）</p><p class="hint">同一筆收款或付款算一筆；不確定也沒關係</p>' +
+    VOL.map(function (o, k) { return '<label class="opt"><input type="radio" name="vol" value="' + esc(o) + '"><span class="key">' + 'ABCDEFG'[k] + '</span><span>' + esc(o) + '</span></label>'; }).join('') +
+    '</div></div>');
   function acctDetail() {
-    var one = function (nm) { var x = document.querySelector('input[name=' + nm + ']:checked'); return x ? x.value : ''; };
-    var adds = [].slice.call(document.querySelectorAll('input[name=addon]:checked')).map(function (x) { return x.value; });
-    var t = function (id) { return document.getElementById(id).value.trim(); };
-    return [
-      one('vol') && '每月約 ' + one('vol'),
-      adds.length && '想加：' + adds.join('、'),
-      t('plat') && '平台：' + t('plat'),
-      t('einv') && '加值中心：' + t('einv'),
-      one('invto') && '發票開給：' + one('invto'),
-      t('dt0') && '說明：' + t('dt0')
-    ].filter(Boolean).join('；');
+    var x = document.querySelector('input[name=vol]:checked');
+    var t = document.getElementById('dt0').value.trim();
+    return [x && '每月約 ' + x.value, t && '說明：' + t].filter(Boolean).join('；');
   }
 
   var $ = function (id) { return document.getElementById(id); };
