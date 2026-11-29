@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>砥砥 DiDi｜需求單</title>
-<meta name="description" content="填寫需求單，砥砥會依實際工作內容、資料量及配合方式進行初步評估，並與您聯繫討論適合的合作方案。">
+<meta name="description" content="填寫需求單，砥砥會依實際工作內容、資料量及配合方式進行初步評估，並與您聯繫討論適合的服務方案。">
 <meta property="og:title" content="砥砥 DiDi｜需求單">
 <meta property="og:description" content="填寫需求單，砥砥會依實際工作內容、資料量及配合方式進行初步評估。">
 <meta property="og:image" content="https://storage.tally.so/15f08a0e-2e7d-45c5-81b5-8850ad848696/3b6b2e92-3fc7-4435-8cf2-8c1308ee2669.png">
@@ -16,7 +16,7 @@
 
   <section id="form">
     <h1>砥砥 DiDi｜需求單</h1>
-    <p>歡迎填寫以下需求，將依實際工作內容、資料量及配合方式進行初步評估，並與您聯繫討論適合的合作方案。<br>本表單僅用於了解需求，填寫後不代表正式委託或成立合作關係。</p>
+    <p>歡迎填寫以下需求，將依實際工作內容、資料量及配合方式進行初步評估，並與您聯繫討論適合的服務方案。<br>本表單僅用於了解需求，填寫後不代表正式委託。</p>
 
     <div class="q" id="q-name">
       <label class="q-title" for="name">▍請問方便怎麼稱呼您？<span class="req">*</span></label>
@@ -37,7 +37,7 @@
         <legend>02｜您需要哪一類服務？（可複選）<span class="req">*</span></legend>
         <div id="svc"></div>
         <p class="err" hidden>請至少選一項</p>
-        <p class="hint" style="margin-top:10px">※ 砥砥協助整理營運資料；會計與稅務事項，由您配合的會計師或記帳士處理。</p>
+        <p class="hint" style="margin-top:10px">※ 砥砥協助整理營運資料；正式的帳和稅務，交給您原本的事務所。</p>
       </fieldset>
 
       <div id="details"></div>
@@ -64,15 +64,15 @@
       </div>
 
       <fieldset class="q" id="q-cpa">
-        <legend>03｜您目前有配合的會計師或記帳士嗎？（單選）</legend>
+        <legend>03｜您目前有配合的事務所嗎？（單選）</legend>
         <label class="opt"><input type="radio" name="cpa" value="有"><span class="key">A</span><span>有</span></label>
         <label class="opt"><input type="radio" name="cpa" value="還沒有"><span class="key">B</span><span>還沒有</span></label>
         <label class="opt"><input type="radio" name="cpa" value="不確定"><span class="key">C</span><span>不確定</span></label>
-        <p class="hint" style="margin-top:6px">砥砥整理好的資料，會交給您配合的會計師或記帳士銜接。</p>
+        <p class="hint" style="margin-top:6px">砥砥整理好的資料，會交給您的事務所銜接。</p>
         <p class="err" hidden>請選一個答案</p>
       </fieldset>
 
-      <p class="section">▍合作需求</p>
+      <p class="section">▍服務需求</p>
       <p>線上就能完成，資料交接很簡單：<br>・手機拍照、電腦上傳，單據隨時傳給砥砥<br>・紙本資料可郵寄交接<br>・臺北／新北／桃園可安排定期到場<br>※ 郵寄、交通及額外到場費用另計，由委託方負擔</p>
 
       <div class="q">
@@ -142,7 +142,7 @@
     { name: '出納付款', title: '出納｜目前付款的狀況和需求', hint: '可以簡單寫寫：每月大約幾筆付款、有幾個銀行帳戶、目前怎麼整理付款資料', ph: '例如：每月約 30 筆廠商付款，兩個銀行帳戶，目前都是老闆自己整理' },
     { name: '庫存管理', title: '庫存管理｜目前庫存的狀況和需求', hint: '可以簡單寫寫：商品大約多少品項、有沒有多個倉庫或門市、目前怎麼記庫存', ph: '例如：約 200 個品項，一個倉庫，目前只有手寫紀錄' },
     { name: '財產管理', title: '財產管理｜目前財產的狀況和需求', hint: '可以簡單寫寫：公司大約有多少財產需要整理（例如電腦、設備、辦公家具、生財器具）、目前有沒有財產清單', ph: '例如：電腦和設備大約 50 件，目前沒有清單，想整理一份' },
-    { name: '其他（例如客製化表格、流程建置）', title: '其他｜想處理的事情', hint: '可以簡單寫寫：想解決什麼問題、希望做成什麼樣子（例如表格、流程、報表）', ph: '例如：想做一份請款表格，讓員工填寫後方便老闆審核' }
+    { name: '其他（例如管理表格、流程建置）', title: '其他｜想處理的事情', hint: '可以簡單寫寫：想解決什麼問題、希望做成什麼樣子（例如表格、流程、報表）', ph: '例如：想做一份請款表格，讓員工填寫後方便老闆審核' }
   ];
 
   var svc = document.getElementById('svc'), details = document.getElementById('details');
@@ -185,7 +185,7 @@
     if (v('biz')) m.push('登記型態：' + v('biz'));
     if (v('industry')) m.push('產業：' + v('industry'));
     var c = document.querySelector('input[name=cpa]:checked');
-    if (c) m.push('配合的會計師／記帳士：' + c.value);
+    if (c) m.push('配合的事務所：' + c.value);
     if (v('budget')) m.push('預算：' + v('budget'));
     var n = document.querySelector('input[name=next]:checked');
     if (n) m.push('接下來希望：' + n.value);

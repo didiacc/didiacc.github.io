@@ -135,14 +135,14 @@
         // 需要幫忙就直接加 LINE；不需要的人看完關掉就好
         if (!MOBILE) {
           h += '<div id="cta"><p style="margin-top:28px"><strong>需要砥砥幫忙？用手機 LINE 掃描下面的 QR Code 👇</strong></p>' +
-            '<p class="muted">掃描後會打開砥砥的 LINE，並帶入你的健檢結果，按「傳送」砥砥就收到了。</p>' +
+            '<p class="muted">掃描後會打開砥砥的 LINE，並帶入您的健檢結果，按「傳送」砥砥就收到了。</p>' +
             '<div id="qrbox"></div>' +
             '<div class="actions" style="margin-top:12px"><button type="button" class="btn ghost" data-act="copy">複製我的健檢結果</button></div>' +
             '<p class="muted" style="margin-top:8px">電腦有裝 LINE 的話，也可以複製後貼到砥砥的 LINE 聊天室。</p></div>';
           return h;
         }
         h += '<div id="cta"><div class="actions"><a class="btn wide" href="' + LINE_ADD + '" target="_blank" rel="noopener" data-act="line">需要砥砥幫忙？加 LINE 聊聊 →</a></div>' +
-          '<p class="muted" style="margin-top:12px">按下後會打開砥砥的 LINE，並帶入你的健檢結果，按「傳送」砥砥才會收到。</p></div>';
+          '<p class="muted" style="margin-top:12px">按下後會打開砥砥的 LINE，並帶入您的健檢結果，按「傳送」砥砥才會收到。</p></div>';
         return h;
       }
     };

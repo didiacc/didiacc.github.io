@@ -4,15 +4,15 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>砥砥 DiDi｜帳務健檢</title>
-<meta name="description" content="7 題選擇題，1 分鐘填完。填完馬上看結果，知道你的帳哪裡做得好、哪裡要加強。">
+<meta name="description" content="7 題選擇題，1 分鐘填完。填完馬上看結果，知道您的帳哪裡做得好、哪裡要加強。">
 <meta property="og:title" content="砥砥 DiDi｜帳務健檢">
-<meta property="og:description" content="7 題選擇題，1 分鐘填完。填完馬上看結果，知道你的帳哪裡做得好、哪裡要加強。">
+<meta property="og:description" content="7 題選擇題，1 分鐘填完。填完馬上看結果，知道您的帳哪裡做得好、哪裡要加強。">
 <meta property="og:image" content="https://storage.tally.so/15f08a0e-2e7d-45c5-81b5-8850ad848696/3b6b2e92-3fc7-4435-8cf2-8c1308ee2669.png">
 <link rel="stylesheet" href="style.css?v=2">
 </head>
 <body>
 <main class="wrap" id="app"></main>
-<script src="quiz.js?v=6"></script>
+<script src="quiz.js?v=7"></script>
 <script>
 (function () {
   var L = DIDI.LINE_ADD;
@@ -37,7 +37,7 @@
   runQuiz({
     title: '砥砥 DiDi｜帳務健檢',
     shortName: '帳務健檢',
-    introHtml: '<p>7 題選擇題，1 分鐘填完。<br>填完馬上看結果，知道你的帳哪裡做得好、哪裡要加強。</p>',
+    introHtml: '<p>7 題選擇題，1 分鐘填完。<br>填完馬上看結果，知道您的帳哪裡做得好、哪裡要加強。</p>',
     separateIntro: false,
     separateHelp: true,
     questions: [
@@ -49,9 +49,9 @@
       { q: '月底的帳，跟銀行存摺對得起來嗎？', opts: ['每個月都有對，對得起來', '有對，但常常對不起來', '從來沒有對過'] },
       { q: '每個月有一份自己看得懂的收支表嗎？', opts: ['有，而且會拿來看', '有，但看不太懂或很少看', '沒有'] }
     ],
-    scoreLabel: '你的帳務健檢結果：',
+    scoreLabel: '您的帳務健檢結果：',
     tiers: [
-      { min: 12, max: 14, name: '', html: '<p><strong>你的帳很有條理！繼續保持，每個月花一點時間檢查就好 ✔️</strong></p>' },
+      { min: 12, max: 14, name: '', html: '<p><strong>您的帳很有條理！繼續保持，每個月花一點時間檢查就好 ✔️</strong></p>' },
       { min: 7, max: 11, name: '', html: '<p><strong>基礎已經有了，有幾個地方再加強，帳會更清楚 ⚠️</strong></p>' },
       { min: 0, max: 6, name: '', html: '<p><strong>帳有點亂沒關係，先從「店裡和自己的錢分開」開始，一步一步整理 ⚠️</strong></p>' }
     ],
@@ -60,19 +60,19 @@
     improveHeading: '',
     improveHtml: function (i) { return '<p>⚠️ ' + bad[i] + '</p>'; },
     topic: null,
-    disclaimer: '※ 健檢結果僅供參考，會計與稅務事項，請以你配合的會計師或記帳士建議為準。',
-    helpQ: '需要砥砥幫你一起整理嗎？',
+    disclaimer: '※ 健檢結果僅供參考，會計與稅務事項，請以您的事務所建議為準。',
+    helpQ: '需要砥砥幫您一起整理嗎？',
     helpOpts: ['需要', '先不用，謝謝'],
     contactTopHtml: '',
     pick: {
-      q: '你最想先處理哪一塊？（可複選）',
+      q: '您最想先處理哪一塊？（可複選）',
       opts: ['單據、發票整理', '收入和支出對不起來', '店裡和自己的錢分開', '客人欠款、廠商付款', '看懂每個月賺多少']
     },
-    contactLineHtml: '<p style="margin-top:28px"><strong>加入砥砥 LINE 官方帳號：</strong><br>按下面的按鈕，會打開砥砥的 LINE，並自動帶入你的健檢結果和想處理的項目，按「傳送」砥砥就收到了。</p>',
-    privacy: '※ 健檢答案不記名，用來了解老闆們最常遇到的問題；你在 LINE 按下傳送後，砥砥才會收到你的健檢結果和 LINE 名稱。',
-    endYesHtml: '<p><strong>謝謝你！砥砥收到後會盡快聯絡你 ⛰️</strong><br>帳務有條理，經營更專注。</p>' +
+    contactLineHtml: '<p style="margin-top:28px"><strong>加入砥砥 LINE 官方帳號：</strong><br>按下面的按鈕，會打開砥砥的 LINE，並自動帶入您的健檢結果和想處理的項目，按「傳送」砥砥就收到了。</p>',
+    privacy: '※ 健檢答案不記名，用來了解老闆們最常遇到的問題；您在 LINE 按下傳送後，砥砥才會收到您的健檢結果和 LINE 名稱。',
+    endYesHtml: '<p><strong>謝謝您！砥砥收到後會盡快聯絡您 ⛰️</strong><br>帳務有條理，經營更專注。</p>' +
       '<p class="muted">如果 LINE 沒有自動打開，可以直接加砥砥的 LINE 官方帳號：<a href="' + L + '" target="_blank" rel="noopener">' + L + '</a></p>',
-    endNoHtml: '<p><strong>謝謝你完成帳務健檢！有需要隨時<a href="' + L + '" target="_blank" rel="noopener">私訊砥砥</a> ⛰️</strong></p>'
+    endNoHtml: '<p><strong>謝謝您完成帳務健檢！有需要隨時<a href="' + L + '" target="_blank" rel="noopener">私訊砥砥</a> ⛰️</strong></p>'
   });
 })();
 </script>

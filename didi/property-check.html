@@ -4,15 +4,15 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>砥砥 DiDi｜財產健檢｜1 分鐘看懂店裡的設備管理</title>
-<meta name="description" content="回答 7 個問題，砥砥馬上告訴你哪裡做得好、哪裡可以加強。不用填任何金額，全部是選擇題。">
+<meta name="description" content="回答 7 個問題，砥砥馬上告訴您哪裡做得好、哪裡可以加強。不用填任何金額，全部是選擇題。">
 <meta property="og:title" content="砥砥 DiDi｜財產健檢｜1 分鐘看懂店裡的設備管理">
-<meta property="og:description" content="回答 7 個問題，砥砥馬上告訴你哪裡做得好、哪裡可以加強。">
+<meta property="og:description" content="回答 7 個問題，砥砥馬上告訴您哪裡做得好、哪裡可以加強。">
 <meta property="og:image" content="https://storage.tally.so/15f08a0e-2e7d-45c5-81b5-8850ad848696/3b6b2e92-3fc7-4435-8cf2-8c1308ee2669.png">
 <link rel="stylesheet" href="style.css?v=2">
 </head>
 <body>
 <main class="wrap" id="app"></main>
-<script src="quiz.js?v=6"></script>
+<script src="quiz.js?v=7"></script>
 <script>
 (function () {
   var L = DIDI.LINE_ADD;
@@ -37,7 +37,7 @@
   runQuiz({
     title: '砥砥 DiDi｜財產健檢｜1 分鐘看懂店裡的設備管理',
     shortName: '財產健檢',
-    introHtml: '<p>設備買了一堆，為什麼要用的時候找不到、清單也對不起來？<br>回答 7 個問題，砥砥馬上告訴你哪裡做得好、哪裡可以加強。<br>不用填任何金額，全部是選擇題。</p>',
+    introHtml: '<p>設備買了一堆，為什麼要用的時候找不到、清單也對不起來？<br>回答 7 個問題，砥砥馬上告訴您哪裡做得好、哪裡可以加強。<br>不用填任何金額，全部是選擇題。</p>',
     separateIntro: false,
     separateHelp: true,
     questions: [
@@ -49,9 +49,9 @@
       { q: '清單上的設備，現在都還在店裡嗎？', opts: ['都在，而且有定期盤點', '應該都在，但沒有盤點過', '有些已經壞掉、丟掉、賣掉或送人，但清單沒改'] },
       { q: '老闆自己的車、手機、電腦，和店的財產有分清楚嗎？', opts: ['分清楚，也有記錄', '大概分得出來', '混在一起'] }
     ],
-    scoreLabel: '你的財產健檢結果：',
+    scoreLabel: '您的財產健檢結果：',
     tiers: [
-      { min: 12, max: 14, name: '', html: '<p><strong>你的設備管得很好！繼續保持，每年記得盤點一次就好 ✔️</strong></p>' },
+      { min: 12, max: 14, name: '', html: '<p><strong>您的設備管得很好！繼續保持，每年記得盤點一次就好 ✔️</strong></p>' },
       { min: 7, max: 11, name: '', html: '<p><strong>大方向沒問題，有幾個地方再加強，之後管理會輕鬆很多 ⚠️</strong></p>' },
       { min: 0, max: 6, name: '', html: '<p><strong>設備有點亂沒關係，先從「列一張設備清單」開始，一步一步整理 ⚠️</strong></p>' }
     ],
@@ -60,19 +60,19 @@
     improveHeading: '',
     improveHtml: function (i) { return '<p>⚠️ <strong>' + improve[i][0] + '</strong>：' + improve[i][1] + '</p>'; },
     topic: improve.map(function (x) { return x[0]; }),
-    disclaimer: '※ 健檢結果僅供參考，會計與稅務事項，請以你配合的會計師或記帳士建議為準。',
-    helpQ: '需要砥砥幫你一起整理嗎？',
+    disclaimer: '※ 健檢結果僅供參考，會計與稅務事項，請以您的事務所建議為準。',
+    helpQ: '需要砥砥幫您一起整理嗎？',
     helpOpts: ['需要', '先不用，謝謝'],
     contactTopHtml: '',
     pick: {
-      q: '你最想先處理哪一塊？（可複選）',
+      q: '您最想先處理哪一塊？（可複選）',
       opts: ['列一張設備清單', '設備編號標籤', '設備異動登記', '發票、保固卡整理', '維修紀錄整理', '設備盤點', '個人和店的財產分清楚']
     },
-    contactLineHtml: '<p style="margin-top:28px"><strong>加入砥砥 LINE 官方帳號：</strong><br>按下面的按鈕，會打開砥砥的 LINE，並自動帶入你的健檢結果和想處理的項目，按「傳送」砥砥就收到了。</p>',
-    privacy: '※ 健檢答案不記名，用來了解老闆們最常遇到的問題；你在 LINE 按下傳送後，砥砥才會收到你的健檢結果和 LINE 名稱。',
-    endYesHtml: '<p><strong>謝謝你！砥砥收到後會盡快聯絡你 ⛰️</strong><br>設備管理清楚，經營更專注。</p>' +
+    contactLineHtml: '<p style="margin-top:28px"><strong>加入砥砥 LINE 官方帳號：</strong><br>按下面的按鈕，會打開砥砥的 LINE，並自動帶入您的健檢結果和想處理的項目，按「傳送」砥砥就收到了。</p>',
+    privacy: '※ 健檢答案不記名，用來了解老闆們最常遇到的問題；您在 LINE 按下傳送後，砥砥才會收到您的健檢結果和 LINE 名稱。',
+    endYesHtml: '<p><strong>謝謝您！砥砥收到後會盡快聯絡您 ⛰️</strong><br>設備管理清楚，經營更專注。</p>' +
       '<p class="muted">如果 LINE 沒有自動打開，可以直接加砥砥的 LINE 官方帳號：<a href="' + L + '" target="_blank" rel="noopener">' + L + '</a></p>',
-    endNoHtml: '<p><strong>謝謝你完成財產健檢！有需要隨時<a href="' + L + '" target="_blank" rel="noopener">私訊砥砥</a> ⛰️</strong></p>'
+    endNoHtml: '<p><strong>謝謝您完成財產健檢！有需要隨時<a href="' + L + '" target="_blank" rel="noopener">私訊砥砥</a> ⛰️</strong></p>'
   });
 })();
 </script>
