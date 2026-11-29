@@ -152,7 +152,7 @@
   });
 
   // 帳務整理：只問每月筆數，對應收支整理的級距
-  var VOL = ['30 筆以內', '31～50 筆', '51～100 筆', '101～200 筆', '201～300 筆', '300 筆以上', '不確定'];
+  var VOL = ['30 以內', '31～50', '51～100', '101～200', '201～300', '300 以上', '不確定'];
   document.getElementById('d0').insertAdjacentHTML('beforebegin', '<div id="d0-more" hidden>' +
     '<div class="q"><p class="q-title">帳務整理｜每月收款＋付款大約幾筆？（單選）</p><p class="hint">同一筆收款或付款算一筆；不確定也沒關係</p>' +
     VOL.map(function (o, k) { return '<label class="opt"><input type="radio" name="vol" value="' + esc(o) + '"><span class="key">' + 'ABCDEFG'[k] + '</span><span>' + esc(o) + '</span></label>'; }).join('') +
@@ -160,7 +160,7 @@
   function acctDetail() {
     var x = document.querySelector('input[name=vol]:checked');
     var t = document.getElementById('dt0').value.trim();
-    return [x && '每月約 ' + x.value, t && '說明：' + t].filter(Boolean).join('；');
+    return [x && '每月筆數：' + x.value, t && '說明：' + t].filter(Boolean).join('；');
   }
 
   var $ = function (id) { return document.getElementById(id); };
