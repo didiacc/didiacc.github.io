@@ -127,7 +127,7 @@
   </section>
 </main>
 
-<script src="quiz.js?v=6"></script>
+<script src="quiz.js?v=7"></script>
 <script>
 (function () {
   var D = window.DIDI, esc = D.esc;
@@ -137,7 +137,7 @@
   document.getElementById('qr').src = D.QR;
 
   var services = [
-    { name: '帳務整理（收支核對、經營月報）', title: '帳務整理｜目前帳務的狀況和需求', hint: '可以簡單寫寫：每月大約有多少單據、想從報表看到什麼（例如每月收支、現金進出、各產品賺多少）', ph: '例如：每月約 100 張單據，想知道每月到底有沒有賺錢' },
+    { name: '帳務整理（收支整理、銀行對帳）', title: '帳務整理｜其他想說明的（選填）', hint: '例如目前遇到的狀況，或想從報表看到什麼', ph: '例如：銀行常常對不起來、平台撥款對不上' },
     { name: '薪資計算', title: '薪資｜目前薪資的狀況和需求', hint: '可以簡單寫寫：員工人數', ph: '例如：10 人（正職、兼職）' },
     { name: '出納付款', title: '出納｜目前付款的狀況和需求', hint: '可以簡單寫寫：每月大約幾筆付款、有幾個銀行帳戶、目前怎麼整理付款資料', ph: '例如：每月約 30 筆廠商付款，兩個銀行帳戶，目前都是老闆自己整理' },
     { name: '庫存管理', title: '庫存管理｜目前庫存的狀況和需求', hint: '可以簡單寫寫：商品大約多少品項、有沒有多個倉庫或門市、目前怎麼記庫存', ph: '例如：約 200 個品項，一個倉庫，目前只有手寫紀錄' },
@@ -150,6 +150,36 @@
     svc.insertAdjacentHTML('beforeend', '<label class="opt"><input type="checkbox" value="' + i + '"><span class="box"></span><span>' + esc(s.name) + '</span></label>');
     details.insertAdjacentHTML('beforeend', '<div class="q" id="d' + i + '" hidden><label class="q-title" for="dt' + i + '">' + esc(s.title) + '</label><p class="hint">' + esc(s.hint) + '</p><textarea id="dt' + i + '" placeholder="' + esc(s.ph) + '"></textarea></div>');
   });
+
+  // 帳務整理：用選擇題問量、加購和發票，對應收支整理的級距
+  var acct = {
+    vol: ['30 筆內', '50 筆內', '100 筆內', '200 筆內', '300 筆內', '300 筆以上', '不確定'],
+    addon: ['平台逐筆對帳（電商平台、金流、發票）', '待收款、待付款追蹤', '支票追蹤', '代墊款與借支追蹤', '合約追蹤', '借款追蹤', '跟上一期比', '分開看（門市、平台等）', '協助開立電子發票'],
+    invto: ['公司', '消費者', '都有', '不確定']
+  };
+  var KEYS = 'ABCDEFGHIJ';
+  function radios(nm, opts) { return opts.map(function (o, k) { return '<label class="opt"><input type="radio" name="' + nm + '" value="' + esc(o) + '"><span class="key">' + KEYS[k] + '</span><span>' + esc(o) + '</span></label>'; }).join(''); }
+  function boxes(nm, opts) { return opts.map(function (o) { return '<label class="opt"><input type="checkbox" name="' + nm + '" value="' + esc(o) + '"><span class="box"></span><span>' + esc(o) + '</span></label>'; }).join(''); }
+  document.getElementById('d0').insertAdjacentHTML('beforebegin', '<div id="d0-more" hidden>' +
+    '<div class="q"><p class="q-title">帳務整理｜每月收款＋付款大約幾筆？（單選）</p><p class="hint">同一筆收款或付款算一筆；不確定也沒關係</p>' + radios('vol', acct.vol) + '</div>' +
+    '<div class="q"><p class="q-title">帳務整理｜除了收支整理和銀行對帳，還想加哪些？（可複選，選填）</p>' + boxes('addon', acct.addon) + '</div>' +
+    '<div class="q"><label class="q-title" for="plat">帳務整理｜有在用哪些平台？（選填）</label><p class="hint">電商平台、金流、外送平台等</p><input type="text" id="plat" placeholder="例如：蝦皮、綠界、LINE Pay"></div>' +
+    '<div class="q"><label class="q-title" for="einv">帳務整理｜電子發票在哪家加值中心開？（選填）</label><input type="text" id="einv" placeholder="例如：綠界、關貿；沒有或不確定可留白"></div>' +
+    '<div class="q"><p class="q-title">帳務整理｜發票主要開給誰？（單選，選填）</p>' + radios('invto', acct.invto) + '</div>' +
+    '</div>');
+  function acctDetail() {
+    var one = function (nm) { var x = document.querySelector('input[name=' + nm + ']:checked'); return x ? x.value : ''; };
+    var adds = [].slice.call(document.querySelectorAll('input[name=addon]:checked')).map(function (x) { return x.value; });
+    var t = function (id) { return document.getElementById(id).value.trim(); };
+    return [
+      one('vol') && '每月約 ' + one('vol'),
+      adds.length && '想加：' + adds.join('、'),
+      t('plat') && '平台：' + t('plat'),
+      t('einv') && '加值中心：' + t('einv'),
+      one('invto') && '發票開給：' + one('invto'),
+      t('dt0') && '說明：' + t('dt0')
+    ].filter(Boolean).join('；');
+  }
 
   var $ = function (id) { return document.getElementById(id); };
   var name = $('name');
@@ -165,7 +195,10 @@
       inp.closest('.opt').classList.toggle('on', inp.checked);
       var q = inp.closest('.q');
       if (q && q.querySelector('input:checked')) clearErr(q.id);
-      if (inp.closest('#svc')) $('d' + inp.value).hidden = !inp.checked;
+      if (inp.closest('#svc')) {
+        $('d' + inp.value).hidden = !inp.checked;
+        if (inp.value === '0') $('d0-more').hidden = !inp.checked;
+      }
     });
   });
 
@@ -181,7 +214,7 @@
     if (v('problem')) m.push('目前最想解決的問題：' + v('problem'));
     var p = picked();
     m.push('需要的服務：' + p.map(function (i) { return services[i].name; }).join('、'));
-    p.forEach(function (i) { var t = v('dt' + i); if (t) m.push('・' + services[i].title.split('｜')[0] + '：' + t); });
+    p.forEach(function (i) { var t = i === 0 ? acctDetail() : v('dt' + i); if (t) m.push('・' + services[i].title.split('｜')[0] + '：' + t); });
     if (v('biz')) m.push('登記型態：' + v('biz'));
     if (v('industry')) m.push('產業：' + v('industry'));
     var c = document.querySelector('input[name=cpa]:checked');
@@ -213,7 +246,7 @@
       lineId: val('lineid'),
       problem: val('problem'),
       services: picked().map(function (i) { return services[i].name; }),
-      details: services.map(function (s, i) { return $('d' + i).hidden ? '' : val('dt' + i); }),
+      details: services.map(function (s, i) { return $('d' + i).hidden ? '' : (i === 0 ? acctDetail() : val('dt' + i)); }),
       biz: val('biz'),
       industry: val('industry'),
       cpa: (document.querySelector('input[name=cpa]:checked') || { value: '' }).value,
