@@ -139,7 +139,7 @@
   var services = [
     { name: '帳務整理（收支整理、銀行對帳）', title: '帳務整理｜其他想說明的（選填）', hint: '例如目前遇到的狀況，或想從報表看到什麼', ph: '例如：銀行常常對不起來、平台撥款對不上' },
     { name: '薪資計算', title: '薪資｜目前薪資的狀況和需求', hint: '可以簡單寫寫：員工人數', ph: '例如：10 人（正職、兼職）' },
-    { name: '出納付款', title: '出納｜目前付款的狀況和需求', hint: '可以簡單寫寫：每月大約幾筆付款、有幾個銀行帳戶、目前怎麼整理付款資料', ph: '例如：每月約 30 筆廠商付款，兩個銀行帳戶，目前都是老闆自己整理' },
+    { name: '出納付款（付款清單、網銀建單，放行由您確認）', title: '出納付款｜其他想說明的（選填）', hint: '例如目前怎麼整理付款資料、用幾家銀行的網銀', ph: '例如：目前都是老闆自己整理，兩家銀行' },
     { name: '庫存管理', title: '庫存管理｜目前庫存的狀況和需求', hint: '可以簡單寫寫：商品大約多少品項、有沒有多個倉庫或門市、目前怎麼記庫存', ph: '例如：約 200 個品項，一個倉庫，目前只有手寫紀錄' },
     { name: '財產管理', title: '財產管理｜目前財產的狀況和需求', hint: '可以簡單寫寫：公司大約有多少財產需要整理（例如電腦、設備、辦公家具、生財器具）、目前有沒有財產清單', ph: '例如：電腦和設備大約 50 件，目前沒有清單，想整理一份' },
     { name: '其他（例如管理表格、流程建置）', title: '其他｜想處理的事情', hint: '可以簡單寫寫：想解決什麼問題、希望做成什麼樣子（例如表格、流程、報表）', ph: '例如：想做一份請款表格，讓員工填寫後方便老闆審核' }
@@ -151,16 +151,24 @@
     details.insertAdjacentHTML('beforeend', '<div class="q" id="d' + i + '" hidden><label class="q-title" for="dt' + i + '">' + esc(s.title) + '</label><p class="hint">' + esc(s.hint) + '</p><textarea id="dt' + i + '" placeholder="' + esc(s.ph) + '"></textarea></div>');
   });
 
-  // 帳務整理：只問每月筆數，對應收支整理的級距
+  // 帳務整理、出納付款：只問每月數量，對應價格級距
   var VOL = ['30 以內', '31～50', '51～100', '101～200', '201～300', '300 以上', '不確定'];
-  document.getElementById('d0').insertAdjacentHTML('beforebegin', '<div id="d0-more" hidden>' +
-    '<div class="q"><p class="q-title">帳務整理｜每月收款＋付款大約幾筆？（單選）</p><p class="hint">同一筆收款或付款算一筆；不確定也沒關係</p>' +
-    VOL.map(function (o, k) { return '<label class="opt"><input type="radio" name="vol" value="' + esc(o) + '"><span class="key">' + 'ABCDEFG'[k] + '</span><span>' + esc(o) + '</span></label>'; }).join('') +
-    '</div></div>');
-  function acctDetail() {
-    var x = document.querySelector('input[name=vol]:checked');
-    var t = document.getElementById('dt0').value.trim();
-    return [x && '每月筆數：' + x.value, t && '說明：' + t].filter(Boolean).join('；');
+  var MORE = {
+    0: { nm: 'vol', q: '帳務整理｜每月收款＋付款大約幾筆？（單選）', hint: '同一筆收款或付款算一筆；不確定也沒關係', label: '每月筆數' },
+    2: { nm: 'pay', q: '出納付款｜每個月大約有幾張核銷單或請款單要付款？（單選）', hint: '不確定也沒關係，可以之後提供上個月的紀錄', label: '每月請款單' }
+  };
+  Object.keys(MORE).forEach(function (i) {
+    var m = MORE[i];
+    document.getElementById('d' + i).insertAdjacentHTML('beforebegin', '<div id="d' + i + '-more" hidden>' +
+      '<div class="q"><p class="q-title">' + esc(m.q) + '</p><p class="hint">' + esc(m.hint) + '</p>' +
+      VOL.map(function (o, k) { return '<label class="opt"><input type="radio" name="' + m.nm + '" value="' + esc(o) + '"><span class="key">' + 'ABCDEFG'[k] + '</span><span>' + esc(o) + '</span></label>'; }).join('') +
+      '</div></div>');
+  });
+  function detail(i) {
+    var t = document.getElementById('dt' + i).value.trim(), m = MORE[i];
+    if (!m) return t;
+    var x = document.querySelector('input[name=' + m.nm + ']:checked');
+    return [x && m.label + '：' + x.value, t && '說明：' + t].filter(Boolean).join('；');
   }
 
   var $ = function (id) { return document.getElementById(id); };
@@ -179,7 +187,7 @@
       if (q && q.querySelector('input:checked')) clearErr(q.id);
       if (inp.closest('#svc')) {
         $('d' + inp.value).hidden = !inp.checked;
-        if (inp.value === '0') $('d0-more').hidden = !inp.checked;
+        if ($('d' + inp.value + '-more')) $('d' + inp.value + '-more').hidden = !inp.checked;
       }
     });
   });
@@ -196,7 +204,7 @@
     if (v('problem')) m.push('目前最想解決的問題：' + v('problem'));
     var p = picked();
     m.push('需要的服務：' + p.map(function (i) { return services[i].name; }).join('、'));
-    p.forEach(function (i) { var t = i === 0 ? acctDetail() : v('dt' + i); if (t) m.push('・' + services[i].title.split('｜')[0] + '：' + t); });
+    p.forEach(function (i) { var t = detail(i); if (t) m.push('・' + services[i].title.split('｜')[0] + '：' + t); });
     if (v('biz')) m.push('登記型態：' + v('biz'));
     if (v('industry')) m.push('產業：' + v('industry'));
     var c = document.querySelector('input[name=cpa]:checked');
@@ -228,7 +236,7 @@
       lineId: val('lineid'),
       problem: val('problem'),
       services: picked().map(function (i) { return services[i].name; }),
-      details: services.map(function (s, i) { return $('d' + i).hidden ? '' : (i === 0 ? acctDetail() : val('dt' + i)); }),
+      details: services.map(function (s, i) { return $('d' + i).hidden ? '' : detail(i); }),
       biz: val('biz'),
       industry: val('industry'),
       cpa: (document.querySelector('input[name=cpa]:checked') || { value: '' }).value,
