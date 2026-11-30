@@ -40,6 +40,12 @@
         <p class="hint" style="margin-top:10px">※ 砥砥協助整理營運資料；正式的帳和稅務，交給您原本的事務所。</p>
       </fieldset>
 
+      <div class="q" id="q-vol" hidden>
+        <label class="q-title" for="vol">每個月大約有幾筆收款、付款？（選填）</label>
+        <p class="hint">不確定可以先空著，之後提供上個月的紀錄就好</p>
+        <input type="text" id="vol" inputmode="numeric" autocomplete="off" placeholder="例如：80">
+      </div>
+
       <div id="details"></div>
 
       <p class="section">▍公司基本資料</p>
@@ -62,15 +68,6 @@
         <label class="q-title" for="industry">02｜目前主要經營哪一種產業？</label>
         <input type="text" id="industry" placeholder="例如：餐飲、電商、貿易、工程">
       </div>
-
-      <fieldset class="q" id="q-cpa">
-        <legend>03｜您目前有配合的事務所嗎？（單選）</legend>
-        <label class="opt"><input type="radio" name="cpa" value="有"><span class="key">A</span><span>有</span></label>
-        <label class="opt"><input type="radio" name="cpa" value="還沒有"><span class="key">B</span><span>還沒有</span></label>
-        <label class="opt"><input type="radio" name="cpa" value="不確定"><span class="key">C</span><span>不確定</span></label>
-        <p class="hint" style="margin-top:6px">砥砥整理好的資料，會交給您的事務所銜接。</p>
-        <p class="err" hidden>請選一個答案</p>
-      </fieldset>
 
       <p class="section">▍服務需求</p>
       <p>線上就能完成，資料交接很簡單：<br>・手機拍照、電腦上傳，單據隨時傳給砥砥<br>・紙本資料可郵寄交接<br>・臺北／新北／桃園可安排定期到場<br>※ 郵寄、交通及額外到場費用另計，由委託方負擔</p>
@@ -151,24 +148,15 @@
     details.insertAdjacentHTML('beforeend', '<div class="q" id="d' + i + '" hidden><label class="q-title" for="dt' + i + '">' + esc(s.title) + '</label><p class="hint">' + esc(s.hint) + '</p><textarea id="dt' + i + '" placeholder="' + esc(s.ph) + '"></textarea></div>');
   });
 
-  // 帳務整理、出納付款：只問每月數量，對應價格級距
-  var VOL = ['30 以內', '31～50', '51～100', '101～200', '201～300', '300 以上', '不確定'];
-  var MORE = {
-    0: { nm: 'vol', q: '帳務整理｜每月收款＋付款大約幾筆？（單選）', hint: '同一筆收款或付款算一筆；不確定也沒關係', label: '每月筆數' },
-    2: { nm: 'pay', q: '出納付款｜每個月大約有幾張核銷單或請款單要付款？（單選）', hint: '不確定也沒關係，可以之後提供上個月的紀錄', label: '每月請款單' }
-  };
-  Object.keys(MORE).forEach(function (i) {
-    var m = MORE[i];
-    document.getElementById('d' + i).insertAdjacentHTML('beforebegin', '<div id="d' + i + '-more" hidden>' +
-      '<div class="q"><p class="q-title">' + esc(m.q) + '</p><p class="hint">' + esc(m.hint) + '</p>' +
-      VOL.map(function (o, k) { return '<label class="opt"><input type="radio" name="' + m.nm + '" value="' + esc(o) + '"><span class="key">' + 'ABCDEFG'[k] + '</span><span>' + esc(o) + '</span></label>'; }).join('') +
-      '</div></div>');
-  });
+  // 帳務整理、出納付款：共用一格每月收付款筆數
+  function volText() {
+    var n = document.getElementById('vol').value.trim();
+    return n ? '每月收付款：約 ' + n + (/^\d+$/.test(n) ? ' 筆' : '') : '';
+  }
   function detail(i) {
-    var t = document.getElementById('dt' + i).value.trim(), m = MORE[i];
-    if (!m) return t;
-    var x = document.querySelector('input[name=' + m.nm + ']:checked');
-    return [x && m.label + '：' + x.value, t && '說明：' + t].filter(Boolean).join('；');
+    var t = document.getElementById('dt' + i).value.trim();
+    if (i !== 0 && i !== 2) return t;
+    return [volText(), t && '說明：' + t].filter(Boolean).join('；');
   }
 
   var $ = function (id) { return document.getElementById(id); };
@@ -187,7 +175,7 @@
       if (q && q.querySelector('input:checked')) clearErr(q.id);
       if (inp.closest('#svc')) {
         $('d' + inp.value).hidden = !inp.checked;
-        if ($('d' + inp.value + '-more')) $('d' + inp.value + '-more').hidden = !inp.checked;
+        $('q-vol').hidden = !svc.querySelector('input[value="0"]:checked, input[value="2"]:checked');
       }
     });
   });
@@ -204,11 +192,10 @@
     if (v('problem')) m.push('目前最想解決的問題：' + v('problem'));
     var p = picked();
     m.push('需要的服務：' + p.map(function (i) { return services[i].name; }).join('、'));
-    p.forEach(function (i) { var t = detail(i); if (t) m.push('・' + services[i].title.split('｜')[0] + '：' + t); });
+    if (!$('q-vol').hidden && volText()) m.push(volText());
+    p.forEach(function (i) { var t = v('dt' + i); if (t) m.push('・' + services[i].title.split('｜')[0] + '：' + t); });
     if (v('biz')) m.push('登記型態：' + v('biz'));
     if (v('industry')) m.push('產業：' + v('industry'));
-    var c = document.querySelector('input[name=cpa]:checked');
-    if (c) m.push('配合的事務所：' + c.value);
     if (v('budget')) m.push('預算：' + v('budget'));
     var n = document.querySelector('input[name=next]:checked');
     if (n) m.push('接下來希望：' + n.value);
@@ -239,7 +226,7 @@
       details: services.map(function (s, i) { return $('d' + i).hidden ? '' : detail(i); }),
       biz: val('biz'),
       industry: val('industry'),
-      cpa: (document.querySelector('input[name=cpa]:checked') || { value: '' }).value,
+      cpa: '',
       budget: val('budget'),
       next: n ? n.value : '',
       more: val('more'),
