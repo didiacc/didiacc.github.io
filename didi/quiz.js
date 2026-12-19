@@ -2,7 +2,7 @@
 (function () {
   var LINE_ADD = 'https://lin.ee/uncbnNn';
   var LINE_MSG = function (t) { return 'https://line.me/R/oaMessage/@352evqff/?' + encodeURIComponent(t); };
-  var LOGO = 'logo.png';
+  var LOGO = 'logo.png?v=2';
   var QR = 'line-qr.png';
   var KEYS = ['A', 'B', 'C', 'D', 'E', 'F'];
   // 接收資料的 Google Apps Script 網址（存進砥砥的 Google 試算表）

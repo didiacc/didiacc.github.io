@@ -1,12 +1,13 @@
-/* 砥砥 DiDi — shared styles (black / white / gray) */
+/* 砥砥 DiDi — shared styles（品牌色：主色 #554740、底色 #F7F3EF、副標 #7A6A63） */
 :root {
-  --ink: #111111;
-  --text: #2b2b2b;
-  --muted: #6b6b6b;
-  --line: #e2e2e2;
-  --soft: #f5f5f5;
+  --ink: #554740;
+  --text: #3f3530;
+  --muted: #7a6a63;
+  --line: #e4dbd3;
+  --soft: #f3ede7;
   --paper: #ffffff;
-  --focus: #111111;
+  --bg: #f7f3ef;
+  --focus: #554740;
   --err: #b42318;
 }
 
@@ -16,7 +17,7 @@ html { -webkit-text-size-adjust: 100%; }
 
 body {
   margin: 0;
-  background: var(--paper);
+  background: var(--bg);
   color: var(--text);
   font-family: -apple-system, BlinkMacSystemFont, "PingFang TC", "Noto Sans TC",
     "Microsoft JhengHei", "Heiti TC", sans-serif;
@@ -114,7 +115,7 @@ strong, b { color: var(--ink); }
   line-height: 1.5;
   transition: border-color .15s, background .15s;
 }
-.opt:hover { border-color: #bdbdbd; }
+.opt:hover { border-color: #c9bbb1; }
 .opt input { position: absolute; opacity: 0; pointer-events: none; }
 
 .key {
@@ -125,7 +126,7 @@ strong, b { color: var(--ink); }
   width: 22px;
   height: 22px;
   margin-top: 1px;
-  border: 1px solid #cfcfcf;
+  border: 1px solid #d8ccc3;
   border-radius: 4px;
   background: var(--soft);
   color: var(--ink);
@@ -137,7 +138,7 @@ strong, b { color: var(--ink); }
   width: 20px;
   height: 20px;
   margin-top: 2px;
-  border: 1.5px solid #bdbdbd;
+  border: 1.5px solid #c9bbb1;
   border-radius: 4px;
   background: var(--paper);
   position: relative;
@@ -176,7 +177,7 @@ input[type=text]:focus, textarea:focus, select:focus {
   border-color: var(--ink);
   box-shadow: 0 0 0 1px var(--ink);
 }
-::placeholder { color: #a3a3a3; }
+::placeholder { color: #a8998f; }
 
 .other-input { margin: -2px 0 8px 32px; width: calc(100% - 32px); }
 
@@ -206,7 +207,7 @@ input[type=text]:focus, textarea:focus, select:focus {
   text-decoration: none;
   cursor: pointer;
 }
-.btn:hover { background: #333; }
+.btn:hover { background: #43372f; }
 .btn:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
 .btn.wide { width: 100%; }
 .btn.ghost { background: var(--paper); color: var(--ink); border: 1px solid var(--ink); }
@@ -244,7 +245,7 @@ input[type=text]:focus, textarea:focus, select:focus {
 
 .foot {
   margin-top: 56px;
-  color: #9a9a9a;
+  color: #a8998f;
   font-size: 13px;
 }
 
@@ -258,6 +259,7 @@ input[type=text]:focus, textarea:focus, select:focus {
   padding: 18px 18px 16px;
   border: 1.5px solid var(--ink);
   border-radius: 12px;
+  background: var(--paper);
   text-decoration: none;
   color: var(--text);
   box-shadow: 4px 4px 0 var(--ink);
