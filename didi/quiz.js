@@ -69,7 +69,7 @@
         type: 'quiz',
         id: rid,
         quiz: cfg.shortName,
-        answers: st.ans.map(function (a, i) { return a == null ? '' : KEYS[a] + ' ' + cfg.questions[i].opts[a]; }),
+        answers: st.ans.map(function (a, i) { return a == null ? '' : cfg.questions[i].opts[a]; }),
         score: pct(),
         tier: t ? (t.name || t.html.replace(/<[^>]+>/g, '')) : '',
         help: st.help == null ? '' : cfg.helpOpts[st.help],
@@ -100,11 +100,22 @@
       if (name === 'result' && !MOBILE) qrInto(document.getElementById('qrbox'), LINE_MSG(message()));
     }
 
-    function radioQ(id, title, opts, chosen) {
+    // 答案順序每個人隨機（最好的答案不會固定在 A）；「不清楚」這類答案固定放最後。value 仍是原本的序號，分數照算
+    var order = cfg.questions.map(function (q) {
+      var free = [], last = [];
+      q.opts.forEach(function (o, i) { (/^不(太)?清楚$/.test(o) ? last : free).push(i); });
+      for (var k = free.length - 1; k > 0; k--) {
+        var r = Math.floor(Math.random() * (k + 1)), x = free[k]; free[k] = free[r]; free[r] = x;
+      }
+      return free.concat(last);
+    });
+
+    function radioQ(id, title, opts, chosen, ord) {
       var h = '<fieldset class="q" id="' + id + '"><legend>' + esc(title) + '<span class="req">*</span></legend>';
-      opts.forEach(function (o, i) {
+      ord.forEach(function (i, j) {
+        var o = opts[i];
         h += '<label class="opt' + (chosen === i ? ' on' : '') + '"><input type="radio" name="' + id + '" value="' + i + '"' +
-          (chosen === i ? ' checked' : '') + '><span class="key">' + KEYS[i] + '</span><span>' + esc(o) + '</span></label>';
+          (chosen === i ? ' checked' : '') + '><span class="key">' + KEYS[j] + '</span><span>' + esc(o) + '</span></label>';
       });
       return h + '<p class="err" hidden>請選一個答案</p></fieldset>';
     }
@@ -116,7 +127,7 @@
       },
       quiz: function () {
         var h = cfg.separateIntro ? '' : '<h1>' + esc(cfg.title) + '</h1>' + cfg.introHtml;
-        cfg.questions.forEach(function (q, i) { h += radioQ('q' + i, two(i + 1) + '｜' + q.q, q.opts, st.ans[i]); });
+        cfg.questions.forEach(function (q, i) { h += radioQ('q' + i, two(i + 1) + '｜' + q.q, q.opts, st.ans[i], order[i]); });
         return h + '<div class="actions"><button class="btn" data-act="next">下一步 →</button></div>' +
           '<p class="note">※ 答案不記名，用來了解老闆們最常遇到的問題。</p>';
       },
