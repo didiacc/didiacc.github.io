@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>砥砥 DiDi｜出納健檢</title>
+<meta name="description" content="7 題選擇題，1 分鐘填完。填完馬上看結果，知道您的付款與出納哪裡做得好、哪裡要加強。">
+<meta property="og:title" content="砥砥 DiDi｜出納健檢">
+<meta property="og:description" content="7 題選擇題，1 分鐘填完。填完馬上看結果，知道您的付款與出納哪裡做得好、哪裡要加強。">
+<meta property="og:image" content="https://didiacc.github.io/assets/logo.png">
+<link rel="stylesheet" href="/assets/style.css?v=5">
+</head>
+<body>
+<main class="wrap" id="app"></main>
+<script src="/assets/quiz.js?v=11"></script>
+<script>
+(function () {
+  var L = DIDI.LINE_ADD;
+  var good = [
+    '付款資料有固定流程，省時間也不容易漏',
+    '付款有清楚管理，很少漏付或重複付',
+    '資料收齊再付款，之後對帳也很順',
+    '付款前有核對，比較不容易多付或付錯',
+    '建單和放行分開，多一道確認，比較不容易付錯',
+    '付款記錄清楚，月底對帳很輕鬆',
+    '換帳號先打電話確認，不怕被假冒的廠商騙走貨款'
+  ];
+  var bad = [
+    '付款資料一多、單據分散，每次整理就花掉半天。可以先固定每週或每月整理一次，或把整理流程交給專人處理',
+    '漏付會影響和廠商的關係，重複付款要追回也很麻煩。可以先把要付的款項和日期記在同一張表上，付完就打勾',
+    '請款資料不齊，付款時要到處找，之後對帳也會卡住。可以先固定一個收件日，請廠商在那之前把請款資料交齊',
+    '沒有每一筆都核對，比較容易多付、付錯或重複付。可以先從金額較大的款項開始，付款前對一下單據',
+    '建單和放行都是同一個人，付錯了很難發現。可以先讓別人整理、建單，最後由老闆核對再放行',
+    '沒有完整的付款記錄，月底對帳要翻很久，也容易搞混付過沒。可以先從每筆付款記下日期、對象和金額開始',
+    '假冒廠商通知「換匯款帳號」是常見的詐騙。可以先訂一個規矩：廠商要換帳號，一律打電話給廠商本人確認後才改'
+  ];
+  runQuiz({
+    title: '砥砥 DiDi｜出納健檢',
+    shortName: '出納健檢',
+    introHtml: '<p>7 題選擇題，1 分鐘填完。<br>填完馬上看結果，知道您的付款與出納哪裡做得好、哪裡要加強。</p>',
+    separateIntro: false,
+    separateHelp: true,
+    questions: [
+      { q: '每個月付廠商的錢，要花您多少時間整理付款資料？', opts: ['很快，有固定流程', '要花不少時間，常常要重找單據', '每次都拖到最後，很頭痛'] },
+      { q: '最近一年，有發生過漏付或重複付款嗎？', opts: ['沒有', '有過一兩次', '常常發生'] },
+      { q: '付款前，廠商的請款資料和單據都收齊了嗎？', opts: ['都收齊了才付', '常常要一直追廠商補資料', '資料不齊也先付了'] },
+      { q: '付款前，會核對請款資料和相關單據，確認金額沒錯嗎？', opts: ['每一筆都會核對', '大筆的才核對', '直接照請款金額付'] },
+      { q: '網銀建單和放行，是同一個人嗎？', opts: ['不是，有人建單、老闆放行', '是，都是老闆自己來', '不太清楚'] },
+      { q: '付完款，付款記錄有整理好，月底可以拿來對帳嗎？', opts: ['每筆都有記錄，月底對得起來', '要翻網銀或存摺才知道', '常常不確定付過沒有'] },
+      { q: '廠商說要換匯款帳號時，會先打電話確認嗎？', opts: ['一定會先打電話跟廠商本人確認', '有時候會', '收到通知就直接改'] }
+    ],
+    scoreLabel: '您的出納健檢結果：',
+    tiers: [
+      { min: 12, max: 14, name: '', html: '<p><strong>您的付款管理很有條理！繼續保持，每個月對一次付款記錄就好 ✔️</strong></p>' },
+      { min: 7, max: 11, name: '', html: '<p><strong>基礎已經有了，有幾個地方再整理，付款會更省時、更不容易出錯 ⚠️</strong></p>' },
+      { min: 0, max: 6, name: '', html: '<p><strong>付款有點亂沒關係，先從「把每月要付的款項集中到一張表」開始，一步一步整理 ⚠️</strong></p>' }
+    ],
+    goodHeading: '',
+    goodHtml: function (i) { return '<p>✔️ ' + good[i] + '</p>'; },
+    improveHeading: '',
+    improveHtml: function (i) { return '<p>⚠️ ' + bad[i] + '</p>'; },
+    topic: null,
+    disclaimer: '※ 健檢結果僅供參考，會計與稅務事項，請以您的事務所建議為準。',
+    helpQ: '需要砥砥幫您一起整理嗎？',
+    helpOpts: ['需要', '先不用，謝謝'],
+    contactTopHtml: '',
+    pick: {
+      q: '您最想先處理哪一塊？（可複選）',
+      opts: ['收齊廠商請款資料', '整理每月付款清單', '付款前核對單據', '網銀付款資料準備', '付款記錄與對帳', '廠商換帳號的確認流程']
+    },
+    contactLineHtml: '<p style="margin-top:28px"><strong>加入砥砥 LINE 官方帳號：</strong><br>按下面的按鈕，會打開砥砥的 LINE，並自動帶入您的健檢結果和想處理的項目，按「傳送」砥砥就收到了。</p>',
+    privacy: '※ 健檢答案不記名，用來了解老闆們最常遇到的問題；您在 LINE 按下傳送後，砥砥才會收到您的健檢結果和 LINE 名稱。',
+    endYesHtml: '<p><strong>謝謝您！砥砥收到後會盡快聯絡您 ⛰️</strong><br>付款清楚，經營更專注。</p>' +
+      '<p class="muted">如果 LINE 沒有自動打開，可以直接加砥砥的 LINE 官方帳號：<a href="' + L + '" target="_blank" rel="noopener">' + L + '</a></p>',
+    endNoHtml: '<p><strong>謝謝您完成出納健檢！有需要隨時<a href="' + L + '" target="_blank" rel="noopener">私訊砥砥</a> ⛰️</strong></p>'
+  });
+})();
+</script>
+</body>
+</html>
