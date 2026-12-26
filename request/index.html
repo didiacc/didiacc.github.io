@@ -69,7 +69,7 @@
         <input type="text" id="industry" placeholder="例如：餐飲、電商、貿易、工程">
       </div>
 
-      <p class="section">▍服務需求</p>
+      <p class="section">▍配合方式與預算</p>
       <p>線上就能完成，資料交接很簡單：<br>・手機拍照、電腦上傳，單據隨時傳給砥砥<br>・紙本資料可郵寄交接<br>・臺北／新北／桃園可安排定期到場<br>※ 郵寄、交通及額外到場費用另計，由委託方負擔</p>
 
       <div class="q">
@@ -87,20 +87,9 @@
         <p class="err" hidden>請選一個答案</p>
       </fieldset>
 
-      <div class="q">
-        <label class="q-title" for="more">02｜還有其他希望補充或說明的事項嗎？</label>
-        <textarea id="more" placeholder="例如：目前遇到的問題、特殊工作需求，或其他希望砥砥協助的事項。簡單描述即可，沒有可留白。"></textarea>
-      </div>
-
-      <div class="q">
-        <label class="q-title" for="lineid">03｜您的 LINE ID（選填）</label>
-        <p class="hint">留下 LINE ID，萬一訊息沒有傳成功，砥砥也能主動聯絡您。</p>
-        <input type="text" id="lineid" autocomplete="off">
-      </div>
-
       <fieldset class="q" id="q-ok">
-        <legend>04｜個人資料蒐集告知與同意<span class="req">*</span></legend>
-        <p class="muted">本表單蒐集您提供的稱呼、LINE ID 及服務需求，僅供砥砥 DiDi 評估需求、報價及後續聯繫使用，資料存放於砥砥 DiDi 的 Google 試算表，保存至服務結束或您要求刪除為止。您可依個人資料保護法，透過 LINE 官方帳號向砥砥 DiDi 查詢、更正或要求刪除資料。資料可自由選填，但未留聯絡方式時，砥砥 DiDi 可能無法回覆您。</p>
+        <legend>02｜個人資料蒐集告知與同意<span class="req">*</span></legend>
+        <p class="muted">本表單蒐集您提供的稱呼、服務需求、公司登記型態、產業及預算等填寫內容，僅供砥砥 DiDi 評估需求、報價及後續聯繫使用，資料存放於砥砥 DiDi 的 Google 試算表，保存至服務結束或您要求刪除為止。您可依個人資料保護法，透過 LINE 官方帳號向砥砥 DiDi 查詢、更正或要求刪除資料。</p>
         <label class="opt"><input type="checkbox" id="ok"><span class="box"></span><span>我已閱讀並了解上述個人資料蒐集告知事項。</span></label>
         <p class="err" hidden>請勾選同意</p>
       </fieldset>
@@ -111,8 +100,8 @@
   </section>
 
   <section id="thanks" hidden>
-    <p><strong>感謝您的填寫！</strong></p>
-    <p id="t-line"><strong>在 LINE 按下「傳送」，砥砥就會收到您的需求單，砥砥會盡快在 LINE 回覆您。</strong></p>
+    <p><strong>還差一步：請到 LINE 按「傳送」</strong></p>
+    <p id="t-line"><strong>在 LINE 按下「傳送」，砥砥就會收到您的需求單，並在 LINE 回覆您。</strong></p>
     <p class="muted" id="t-hint">如果 LINE 沒有自動打開，或內容沒有帶進去，可以先複製下面的內容，再貼到砥砥的 LINE：</p>
     <textarea class="copybox" id="copy" readonly rows="8"></textarea>
     <div class="actions" style="margin-top:12px; display:flex; gap:8px; flex-wrap:wrap">
@@ -188,7 +177,6 @@
   function message() {
     var v = function (id) { return $(id).value.trim(); };
     var m = ['你好，我想了解砥砥的服務（需求單）', '稱呼：' + v('name')];
-    if (v('lineid')) m.push('LINE ID：' + v('lineid'));
     if (v('problem')) m.push('目前最想解決的問題：' + v('problem'));
     var p = picked();
     m.push('需要的服務：' + p.map(function (i) { return services[i].name; }).join('、'));
@@ -199,7 +187,6 @@
     if (v('budget')) m.push('預算：' + v('budget'));
     var n = document.querySelector('input[name=next]:checked');
     if (n) m.push('接下來希望：' + n.value);
-    if (v('more')) m.push('補充：' + v('more'));
     return m.join('\n');
   }
 
@@ -220,7 +207,7 @@
     D.record({
       type: 'request',
       name: val('name'),
-      lineId: val('lineid'),
+      lineId: '',
       problem: val('problem'),
       services: picked().map(function (i) { return services[i].name; }),
       details: services.map(function (s, i) { return $('d' + i).hidden ? '' : detail(i); }),
@@ -229,7 +216,7 @@
       cpa: '',
       budget: val('budget'),
       next: n ? n.value : '',
-      more: val('more'),
+      more: '',
       text: msg
     }, true);
     var url = D.LINE_MSG(msg);
@@ -238,7 +225,7 @@
     if (D.MOBILE === false) {
       // 電腦打不開 LINE App（會跳到 LINE 首頁），改成顯示可以用手機掃的 QR Code
       e.preventDefault();
-      $('t-line').innerHTML = '<strong>請用手機 LINE 掃描下面的 QR Code，會打開砥砥的 LINE 並帶入您填寫的內容，按「傳送」砥砥就收到了，砥砥會盡快在 LINE 回覆您。</strong>';
+      $('t-line').innerHTML = '<strong>請用手機 LINE 掃描下面的 QR Code，會打開砥砥的 LINE 並帶入您填寫的內容，按「傳送」砥砥就收到了，並在 LINE 回覆您。</strong>';
       $('t-hint').textContent = '電腦有裝 LINE 的話，也可以按「複製內容」，貼到砥砥的 LINE 聊天室：';
       $('again').hidden = true;
       $('t-line').insertAdjacentElement('afterend', $('qrlink'));
