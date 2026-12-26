@@ -112,7 +112,7 @@
     if (!document.getElementById('hero')) {
       app.insertAdjacentHTML('beforebegin', '<header class="hero" id="hero"><p class="brand">砥砥 DiDi</p><h1>' + esc(cfg.shortName) +
         '</h1><img class="mtn" src="' + LOGO + '" alt="砥砥 DiDi" width="400" height="289"></header>');
-      app.insertAdjacentHTML('afterend', '<footer class="ground-foot"><a href="/checkup/">看其他健檢</a>　<a href="/links/">砥砥的所有連結</a><br>© 2026 砥砥 DiDi</footer>');
+      app.insertAdjacentHTML('afterend', '<footer class="ground-foot"><a href="/checkup/">看其他健檢</a>　<a href="/links/">砥砥的所有連結</a><br>© 2026 DiDi</footer>');
     }
     function logo() { return ''; }
     function back() { return history.length ? '<button type="button" class="back" data-act="back">← 返回</button>' : ''; }
