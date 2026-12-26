@@ -78,22 +78,14 @@
         <p class="hint" style="margin-top:6px">可填寫預算金額或區間；若尚未確定，可留白，由砥砥依需求評估報價。</p>
       </div>
 
-      <p class="section">▍聯絡資訊</p>
-
-      <fieldset class="q" id="q-next">
-        <legend>01｜接下來您希望怎麼進行？（單選）<span class="req">*</span></legend>
-        <label class="opt"><input type="radio" name="next" value="願意花 15 分鐘聊聊，了解狀況後再報價"><span class="key">A</span><span>願意花 15 分鐘聊聊，了解狀況後再報價</span></label>
-        <label class="opt"><input type="radio" name="next" value="想先知道大概的價格範圍"><span class="key">B</span><span>想先知道大概的價格範圍</span></label>
-        <p class="err" hidden>請選一個答案</p>
-      </fieldset>
-
       <fieldset class="q" id="q-ok">
-        <legend>02｜個人資料蒐集告知與同意<span class="req">*</span></legend>
+        <legend>個人資料蒐集告知與同意<span class="req">*</span></legend>
         <p class="muted">本表單蒐集您提供的稱呼、服務需求、公司登記型態、產業及預算等填寫內容，僅供砥砥 DiDi 評估需求、報價及後續聯繫使用，資料存放於砥砥 DiDi 的 Google 試算表，保存至服務結束或您要求刪除為止。您可依個人資料保護法，透過 LINE 官方帳號向砥砥 DiDi 查詢、更正或要求刪除資料。</p>
         <label class="opt"><input type="checkbox" id="ok"><span class="box"></span><span>我已閱讀並了解上述個人資料蒐集告知事項。</span></label>
         <p class="err" hidden>請勾選同意</p>
       </fieldset>
 
+      <p style="margin-top:24px">砥砥會先在 LINE 跟您聊聊，了解狀況後再報價。</p>
       <div class="actions"><a class="btn wide" id="send" href="#" target="_blank" rel="noopener">用 LINE 傳給砥砥</a></div>
       <p class="muted" style="margin-top:12px">按下後會打開砥砥的 LINE，並自動帶入您填寫的內容，按「傳送」砥砥就收到了。</p>
     </div>
@@ -185,8 +177,6 @@
     if (v('biz')) m.push('登記型態：' + v('biz'));
     if (v('industry')) m.push('產業：' + v('industry'));
     if (v('budget')) m.push('預算：' + v('budget'));
-    var n = document.querySelector('input[name=next]:checked');
-    if (n) m.push('接下來希望：' + n.value);
     return m.join('\n');
   }
 
@@ -194,7 +184,6 @@
     var bad = [];
     if (!name.value.trim()) { $('rest').hidden = false; bad.push(setErr('q-name')); }
     if (!picked().length) bad.push(setErr('q-svc'));
-    if (!document.querySelector('input[name=next]:checked')) bad.push(setErr('q-next'));
     if (!$('ok').checked) bad.push(setErr('q-ok'));
     if (bad.length) {
       e.preventDefault();
@@ -203,7 +192,6 @@
     }
     var msg = message();
     var val = function (id) { return $(id).value.trim(); };
-    var n = document.querySelector('input[name=next]:checked');
     D.record({
       type: 'request',
       name: val('name'),
@@ -215,7 +203,7 @@
       industry: val('industry'),
       cpa: '',
       budget: val('budget'),
-      next: n ? n.value : '',
+      next: '',
       more: '',
       text: msg
     }, true);
