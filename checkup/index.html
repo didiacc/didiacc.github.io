@@ -1,31 +1,100 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="zh-Hant-TW">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>砥砥 DiDi</title>
-<meta name="description" content="砥砥 DiDi｜帳務、庫存、薪資、出納、財產健檢與需求單。">
-<meta property="og:title" content="砥砥 DiDi">
-<meta property="og:description" content="砥砥是一座山，是老闆的靠山。">
+<title>砥砥 DiDi｜免費健檢</title>
+<meta name="description" content="砥砥 DiDi 免費健檢：帳務、庫存、薪資、出納、財產，選一個開始，做完馬上看結果。">
+<meta property="og:title" content="砥砥 DiDi｜免費健檢">
+<meta property="og:description" content="帳務・庫存・薪資・出納・財產，選一個開始，做完馬上看結果。">
 <meta property="og:image" content="https://didiacc.github.io/assets/logo.png">
-<link rel="stylesheet" href="/assets/style.css?v=5">
+<meta property="og:url" content="https://didiacc.github.io/checkup/">
+<meta name="theme-color" content="#F7F3EF">
+<link rel="icon" href="/assets/logo.png?v=2">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+  :root{--ink:#554740;--sub:#7A6A63;--bg:#F7F3EF;--on:#F7F3EF;--onsub:#CDBFB4;--rule:rgba(247,243,239,.2)}
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{background:var(--ink)}
+  html{-webkit-text-size-adjust:100%}
+  body{color:var(--ink);font-family:"SweiGothic","獅尾黑體","Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;line-height:1.6}
+  a{color:inherit;text-decoration:none;-webkit-tap-highlight-color:transparent}
+  a:focus-visible{outline:3px solid var(--onsub);outline-offset:3px}
+  .w{max-width:480px;margin:0 auto;padding:0 30px}
+
+  .top{background:var(--bg);text-align:center;padding:48px 0 0}
+  .top .brand{font-size:15px;font-weight:700;letter-spacing:.12em;color:var(--sub)}
+  .top h1{font-size:36px;font-weight:900;letter-spacing:.06em;line-height:1.2;margin-top:6px}
+  .top .tag{font-size:15px;color:var(--sub);margin-top:8px;letter-spacing:.04em}
+  /* 砥砥的山：從深咖啡色的地面長出來 */
+  .mtn{display:block;width:52%;max-width:230px;height:auto;margin:26px auto -14px;position:relative;z-index:0}
+
+  .ground{position:relative;z-index:1;background:var(--ink);color:var(--on);padding:18px 0 34px}
+  .row{display:flex;align-items:center;gap:14px;padding:18px 0;border-bottom:1px solid var(--rule)}
+  .row .t{flex:1}
+  .row b{display:block;font-size:19px;font-weight:700;letter-spacing:.04em}
+  .row .t span{display:block;font-size:14px;color:var(--onsub);margin-top:3px}
+  .row svg{width:22px;height:22px;flex:none}
+
+  .more{margin-top:28px;text-align:center}
+  .more p{font-size:15px;color:var(--onsub)}
+  .btns{display:flex;gap:10px;margin-top:12px}
+  .btns a{flex:1;display:flex;align-items:center;justify-content:center;min-height:50px;border-radius:999px;font-size:16px;font-weight:700;letter-spacing:.04em}
+  .btns .line{background:var(--on);color:var(--ink)}
+  .btns .req{border:1.5px solid rgba(247,243,239,.5);color:var(--on)}
+  .btns a:active{transform:scale(.98)}
+  footer{text-align:center;font-size:14px;color:var(--onsub);margin-top:30px}
+  footer a{border-bottom:1px solid rgba(205,191,180,.5)}
+  @media (prefers-reduced-motion:reduce){.btns a:active{transform:none}}
+</style>
 </head>
 <body>
-<main class="wrap">
-  <img class="logo" src="/assets/logo.png?v=2" alt="砥砥 DiDi">
-  <h1>砥砥 DiDi</h1>
-  <p>砥砥是一座山，是老闆的靠山。</p>
-  <p class="muted" style="margin-top:8px"><a href="/request/">已經想請砥砥幫忙？直接填需求單 →</a></p>
-  <p class="cards-lead">免費健檢｜1 分鐘就知道哪裡要加強 👇</p>
-  <div class="cards">
-    <a class="card" href="/checkup/books/"><span class="tag">免費・7 題・1 分鐘</span><strong>帳務健檢</strong><span class="hook">錢有進有出，月底卻說不出賺多少？</span><span class="go">開始健檢 →</span></a>
-    <a class="card" href="/checkup/inventory/"><span class="tag">免費・7 題・1 分鐘</span><strong>庫存健檢</strong><span class="hook">貨越堆越多，錢卻越來越緊？</span><span class="go">開始健檢 →</span></a>
-    <a class="card" href="/checkup/salary/"><span class="tag">免費・7 題・1 分鐘</span><strong>薪資健檢</strong><span class="hook">加班費、特休、勞健保，您算對了嗎？</span><span class="go">開始健檢 →</span></a>
-    <a class="card" href="/checkup/cashier/"><span class="tag">免費・7 題・1 分鐘</span><strong>出納健檢</strong><span class="hook">付款單據一大堆，常常漏付或拖到最後？</span><span class="go">開始健檢 →</span></a>
-    <a class="card" href="/checkup/property/"><span class="tag">免費・7 題・1 分鐘</span><strong>財產健檢</strong><span class="hook">設備買了一堆，放哪、還在不在都不清楚？</span><span class="go">開始健檢 →</span></a>
-    <a class="card" href="/request/"><span class="tag">找砥砥幫忙</span><strong>需求單</strong><span class="hook">帳太多、忙不過來，想找人幫忙整理？</span><span class="go">填需求單 →</span></a>
+<header class="top">
+  <div class="w">
+    <p class="brand">砥砥 DiDi</p>
+    <h1>免費健檢</h1>
+    <p class="tag">7 題選擇題，做完馬上看結果</p>
   </div>
-  <p class="foot">LINE 官方帳號：<a href="https://lin.ee/uncbnNn" target="_blank" rel="noopener">加入砥砥 DiDi</a></p>
+  <img class="mtn" src="/assets/logo.png?v=2" alt="砥砥 DiDi" width="400" height="289">
+</header>
+
+<main class="ground">
+  <div class="w">
+    <nav aria-label="五種健檢">
+      <a class="row" href="/checkup/books/">
+        <span class="t"><b>帳務健檢</b><span>錢有進有出，月底卻說不出賺多少？</span></span>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+      </a>
+      <a class="row" href="/checkup/inventory/">
+        <span class="t"><b>庫存健檢</b><span>貨越堆越多，錢卻越來越緊？</span></span>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+      </a>
+      <a class="row" href="/checkup/salary/">
+        <span class="t"><b>薪資健檢</b><span>加班費、特休、勞健保，您算對了嗎？</span></span>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+      </a>
+      <a class="row" href="/checkup/cashier/">
+        <span class="t"><b>出納健檢</b><span>付款單據一大堆，常常漏付或拖到最後？</span></span>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+      </a>
+      <a class="row" href="/checkup/property/">
+        <span class="t"><b>財產健檢</b><span>設備買了一堆，放哪、還在不在都不清楚？</span></span>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+      </a>
+    </nav>
+
+    <div class="more">
+      <p>想直接找砥砥聊聊？</p>
+      <div class="btns">
+        <a class="line" href="https://lin.ee/Y9TVap7" rel="noopener">加 LINE 聊聊</a>
+        <a class="req" href="/request/">填需求單</a>
+      </div>
+    </div>
+
+    <footer><a href="/links/">砥砥的所有連結</a><br>© 2026 砥砥 DiDi</footer>
+  </div>
 </main>
 </body>
 </html>
