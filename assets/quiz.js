@@ -108,7 +108,13 @@
       var s = score();
       for (var i = 0; i < cfg.tiers.length; i++) if (s >= cfg.tiers[i].min && s <= cfg.tiers[i].max) return cfg.tiers[i];
     }
-    function logo() { return '<img class="logo" src="' + LOGO + '" alt="砥砥 DiDi">'; }
+    // 山形風格：上面米白（砥砥 DiDi＋健檢名稱），山從深咖啡色地面長出來；最下面深咖啡色頁尾
+    if (!document.getElementById('hero')) {
+      app.insertAdjacentHTML('beforebegin', '<header class="hero" id="hero"><p class="brand">砥砥 DiDi</p><h1>' + esc(cfg.shortName) +
+        '</h1><img class="mtn" src="' + LOGO + '" alt="砥砥 DiDi" width="400" height="289"></header>');
+      app.insertAdjacentHTML('afterend', '<footer class="ground-foot"><a href="/checkup/">看其他健檢</a>　<a href="/links/">砥砥的所有連結</a><br>© 2026 砥砥 DiDi</footer>');
+    }
+    function logo() { return ''; }
     function back() { return history.length ? '<button type="button" class="back" data-act="back">← 返回</button>' : ''; }
 
     function go(name, push) {
@@ -143,11 +149,11 @@
 
     var screens = {
       intro: function () {
-        return '<h1>' + esc(cfg.title) + '</h1>' + cfg.introHtml +
+        return cfg.introHtml +
           '<div class="actions"><button class="btn" data-act="next">下一步 →</button></div>';
       },
       quiz: function () {
-        var h = cfg.separateIntro ? '' : '<h1>' + esc(cfg.title) + '</h1>' + cfg.introHtml;
+        var h = cfg.separateIntro ? '' : cfg.introHtml;
         cfg.questions.forEach(function (q, i) { h += radioQ('q' + i, two(i + 1) + '｜' + q.q, q.opts, st.ans[i], order[i]); });
         return h + '<div class="actions"><button class="btn" data-act="next">下一步 →</button></div>' +
           '<p class="note">※ 答案不記名，用來了解老闆們最常遇到的問題。</p>';

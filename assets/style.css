@@ -254,6 +254,34 @@ input[type=text]:focus, textarea:focus, select:focus {
 
 [hidden] { display: none !important; }
 
+/* ---------- 健檢頁：山形風格（跟連結頁、健檢首頁同一套） ---------- */
+.hero {
+  background: var(--bg);
+  text-align: center;
+  padding: 40px 16px 0;
+  border-bottom: 18px solid var(--ink);
+}
+.hero .brand { margin: 0; font-size: 15px; font-weight: 700; letter-spacing: .12em; color: var(--muted); }
+.hero h1 { margin: 4px 0 0; font-size: 34px; font-weight: 900; letter-spacing: .06em; line-height: 1.25; }
+.hero .mtn {
+  display: block;
+  width: 42%;
+  max-width: 180px;
+  height: auto;
+  margin: 20px auto -12px;
+  position: relative;
+}
+.hero + .wrap { padding-top: 28px; }
+.ground-foot {
+  background: var(--ink);
+  color: #CDBFB4;
+  text-align: center;
+  font-size: 14px;
+  line-height: 2.2;
+  padding: 28px 16px 40px;
+}
+.ground-foot a { color: #F7F3EF; text-decoration: none; border-bottom: 1px solid rgba(247,243,239,.4); }
+
 /* ---------- index ---------- */
 .cards { display: grid; gap: 12px; margin-top: 24px; }
 .cards-lead { margin-top: 28px; margin-bottom: -8px; color: var(--ink); font-weight: 700; }
