@@ -1,0 +1,44 @@
+/* 砥砥 DiDi — 服務頁、怎麼開始頁共用（山形風格，跟健檢頁同一套） */
+:root{--ink:#554740;--text:#3F3530;--sub:#7A6A63;--light:#D8CCC2;--soft:#F3EDE7;--bg:#F7F3EF;--on:#F7F3EF;--onsub:#CDBFB4}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%;background:var(--ink)}
+body{background:var(--bg);color:var(--text);font-family:"SweiGothic","獅尾黑體","Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;font-size:16px;line-height:1.75}
+a{color:inherit;text-decoration:none;-webkit-tap-highlight-color:transparent}
+a:focus-visible{outline:3px solid var(--sub);outline-offset:3px}
+.w{max-width:520px;margin:0 auto;padding:0 24px}
+
+.hero{text-align:center;padding:36px 16px 0;border-bottom:16px solid var(--ink)}
+.hero .brand{display:inline-block;font-size:15px;font-weight:700;letter-spacing:.12em;color:var(--sub)}
+.hero h1{color:var(--ink);font-size:32px;font-weight:900;letter-spacing:.06em;line-height:1.25;margin-top:4px}
+.hero .fit{font-size:15px;color:var(--sub);margin-top:6px}
+.hero .mtn{display:block;width:34%;max-width:150px;height:auto;margin:18px auto -10px;position:relative}
+
+main{padding:26px 0 8px}
+.back{display:inline-block;font-size:14px;color:var(--sub);margin-bottom:14px}
+.cloud{display:grid;gap:10px}
+.cloud div{background:#fff;border:1px solid var(--light);border-radius:14px;padding:14px 16px}
+.cloud b{display:block;color:var(--ink);font-size:17px}
+.cloud span{display:block;margin-top:2px}
+.note{font-size:14px;color:var(--sub);margin-top:14px}
+h2{color:var(--ink);font-size:20px;font-weight:900;letter-spacing:.06em;margin:26px 0 10px}
+.items{display:flex;flex-wrap:wrap;gap:8px}
+.items span{background:var(--soft);border-radius:999px;padding:4px 12px;font-size:15px;color:var(--ink)}
+
+.steps{counter-reset:s;margin-top:4px}
+.steps li{list-style:none;position:relative;padding:0 0 20px 52px}
+.steps li::before{counter-increment:s;content:counter(s);position:absolute;left:0;top:0;width:36px;height:36px;border-radius:50%;background:var(--ink);color:var(--on);font-weight:700;display:flex;align-items:center;justify-content:center}
+.steps li::after{content:"";position:absolute;left:17px;top:40px;bottom:4px;width:2px;background:var(--light)}
+.steps li:last-child::after{display:none}
+.steps b{display:block;color:var(--ink);font-size:17px;line-height:36px}
+
+.two{display:flex;gap:10px;margin-top:24px}
+.two a{flex:1;display:flex;align-items:center;justify-content:center;min-height:52px;border-radius:999px;font-size:16px;font-weight:700;letter-spacing:.04em;text-align:center}
+.two .main{background:var(--ink);color:var(--on)}
+.two .ghost{background:#fff;border:1.5px solid var(--ink);color:var(--ink)}
+.two a:active{transform:scale(.98)}
+.line{display:block;text-align:center;font-size:15px;color:var(--ink);margin-top:14px}
+.line u{text-underline-offset:4px}
+
+footer{margin-top:32px;background:var(--ink);color:var(--onsub);text-align:center;font-size:14px;line-height:2.2;padding:24px 16px 30px}
+footer a{color:var(--on);border-bottom:1px solid rgba(247,243,239,.4)}
+@media (prefers-reduced-motion:reduce){.two a:active{transform:none}}
