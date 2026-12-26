@@ -3,78 +3,15 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>砥砥 DiDi｜帳務健檢</title>
-<meta name="description" content="7 題選擇題，1 分鐘填完。填完馬上看結果，知道您的帳哪裡做得好、哪裡要加強。">
-<meta property="og:title" content="砥砥 DiDi｜帳務健檢">
-<meta property="og:description" content="7 題選擇題，1 分鐘填完。填完馬上看結果，知道您的帳哪裡做得好、哪裡要加強。">
-<meta property="og:image" content="https://didiacc.github.io/didi/logo.png">
-<link rel="stylesheet" href="style.css?v=4">
+<title>砥砥 DiDi</title>
+<meta name="robots" content="noindex">
+<link rel="canonical" href="https://didiacc.github.io/checkup/books/">
+<meta http-equiv="refresh" content="0; url=/checkup/books/">
+<script>location.replace('/checkup/books/' + location.search + location.hash);</script>
+<style>body{font-family:"Noto Sans TC","Microsoft JhengHei",sans-serif;background:#F7F3EF;color:#554740;text-align:center;padding:60px 20px;font-size:16px}a{color:#554740}</style>
 </head>
 <body>
-<main class="wrap" id="app"></main>
-<script src="quiz.js?v=10"></script>
-<script>
-(function () {
-  var L = DIDI.LINE_ADD;
-  var good = [
-    '店裡和自己的錢分開，帳會清楚很多',
-    '每筆都記，月底整理會輕鬆很多',
-    '有記錄又會追，錢比較不會收不回來',
-    '單據固定整理，要找的時候馬上找得到',
-    '付款清楚，不會漏付也不會重複付',
-    '帳和存摺對得起來，代表帳記得很確實',
-    '有收支表又會看，經營更有方向'
-  ];
-  var bad = [
-    '店裡和自己的錢一混，就很難看出店到底賺多少。可以先固定用一個店的帳戶收付，現金收支另外記清楚',
-    '小錢最容易漏，一個月加起來常常嚇一跳。可以先從「每天收工前記一次」開始',
-    '客人欠的錢沒記下來，忙起來就忘了收。可以先列一張「誰還欠多少」的清單',
-    '單據放久了容易不見、褪色，要用時找不到。可以先固定每個月整理一次',
-    '沒記清楚哪些付了，就容易漏付或重複付。可以先列一張「還要付誰多少」的清單',
-    '帳沒跟存摺對過，或常常對不起來，通常是漏記或記錯。可以先從每個月對一次存摺開始',
-    '沒有收支表，就只能憑感覺猜這個月有沒有賺。可以先每個月整理一張簡單的收支表'
-  ];
-  runQuiz({
-    title: '砥砥 DiDi｜帳務健檢',
-    shortName: '帳務健檢',
-    introHtml: '<p>7 題選擇題，1 分鐘填完。<br>填完馬上看結果，知道您的帳哪裡做得好、哪裡要加強。</p>',
-    separateIntro: false,
-    separateHelp: true,
-    questions: [
-      { q: '店裡的錢和自己的錢，有分開帳戶嗎？', opts: ['有分開，很少混用', '有分開，但常常混用', '沒有分開'] },
-      { q: '店裡的收入和支出，會每一筆都記下來嗎？', opts: ['每一筆都會記', '金額大的才記', '幾乎沒有記'] },
-      { q: '客人還沒付的錢，有記下來、也會去追嗎？', opts: ['有記錄，也會固定追', '大概記得，想到才追', '沒有記，常常忘記'] },
-      { q: '發票、收據多久整理一次？', opts: ['每週或每個月整理', '幾個月整理一次', '要交資料前才整理'] },
-      { q: '要付給廠商的錢，清楚哪些付了、哪些還沒付嗎？', opts: ['很清楚，有記錄', '大概知道', '常常搞不清楚'] },
-      { q: '月底的帳，跟銀行存摺對得起來嗎？', opts: ['每個月都有對，對得起來', '有對，但常常對不起來', '從來沒有對過'] },
-      { q: '每個月有一份自己看得懂的收支表嗎？', opts: ['有，而且會拿來看', '有，但看不太懂或很少看', '沒有'] }
-    ],
-    scoreLabel: '您的帳務健檢結果：',
-    tiers: [
-      { min: 12, max: 14, name: '', html: '<p><strong>您的帳很有條理！繼續保持，每個月花一點時間檢查就好 ✔️</strong></p>' },
-      { min: 7, max: 11, name: '', html: '<p><strong>基礎已經有了，有幾個地方再加強，帳會更清楚 ⚠️</strong></p>' },
-      { min: 0, max: 6, name: '', html: '<p><strong>帳有點亂沒關係，先從「店裡和自己的錢分開」開始，一步一步整理 ⚠️</strong></p>' }
-    ],
-    goodHeading: '',
-    goodHtml: function (i) { return '<p>✔️ ' + good[i] + '</p>'; },
-    improveHeading: '',
-    improveHtml: function (i) { return '<p>⚠️ ' + bad[i] + '</p>'; },
-    topic: null,
-    disclaimer: '※ 健檢結果僅供參考，會計與稅務事項，請以您的事務所建議為準。',
-    helpQ: '需要砥砥幫您一起整理嗎？',
-    helpOpts: ['需要', '先不用，謝謝'],
-    contactTopHtml: '',
-    pick: {
-      q: '您最想先處理哪一塊？（可複選）',
-      opts: ['單據、發票整理', '銀行對不起來', '平台撥款對不上', '店裡和自己的錢分開', '客人欠款、廠商付款', '看懂每個月收支']
-    },
-    contactLineHtml: '<p style="margin-top:28px"><strong>加入砥砥 LINE 官方帳號：</strong><br>按下面的按鈕，會打開砥砥的 LINE，並自動帶入您的健檢結果和想處理的項目，按「傳送」砥砥就收到了。</p>',
-    privacy: '※ 健檢答案不記名，用來了解老闆們最常遇到的問題；您在 LINE 按下傳送後，砥砥才會收到您的健檢結果和 LINE 名稱。',
-    endYesHtml: '<p><strong>謝謝您！砥砥收到後會盡快聯絡您 ⛰️</strong><br>帳務有條理，經營更專注。</p>' +
-      '<p class="muted">如果 LINE 沒有自動打開，可以直接加砥砥的 LINE 官方帳號：<a href="' + L + '" target="_blank" rel="noopener">' + L + '</a></p>',
-    endNoHtml: '<p><strong>謝謝您完成帳務健檢！有需要隨時<a href="' + L + '" target="_blank" rel="noopener">私訊砥砥</a> ⛰️</strong></p>'
-  });
-})();
-</script>
+<p>砥砥的網址搬家了，正在帶您到新網頁…</p>
+<p><a href="/checkup/books/">沒有自動跳轉的話，請按這裡</a></p>
 </body>
 </html>
