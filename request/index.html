@@ -225,11 +225,12 @@
     if (D.MOBILE === false) {
       // 電腦打不開 LINE App（會跳到 LINE 首頁），改成顯示可以用手機掃的 QR Code
       e.preventDefault();
-      $('t-line').innerHTML = '<strong>請用手機 LINE 掃描下面的 QR Code，會打開砥砥的 LINE 並帶入您填寫的內容，按「傳送」砥砥就收到了，並在 LINE 回覆您。</strong>';
+      $('t-line').innerHTML = '<strong>請用手機 LINE 掃描下面的 QR Code，會打開砥砥的 LINE，按「傳送」，砥砥就會看您的需求單，並在 LINE 回覆您。</strong>';
       $('t-hint').textContent = '電腦有裝 LINE 的話，也可以按「複製內容」，貼到砥砥的 LINE 聊天室：';
       $('again').hidden = true;
       $('t-line').insertAdjacentElement('afterend', $('qrlink'));
-      D.qrInto($('qrlink'), url);
+      // QR Code 只帶一句短訊息（點點才不會密密麻麻）；完整內容已經存進試算表，也可以複製貼上
+      D.qrInto($('qrlink'), D.LINE_MSG('我填好需求單了'));
       $('form').hidden = true;
       $('thanks').hidden = false;
       window.scrollTo(0, 0);
