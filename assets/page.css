@@ -22,7 +22,7 @@ main{padding:26px 0 8px}
 .note{font-size:14px;color:var(--sub);margin-top:14px}
 h2{color:var(--ink);font-size:20px;font-weight:900;letter-spacing:.06em;margin:26px 0 10px}
 .items{display:flex;flex-wrap:wrap;gap:8px}
-.items span{background:var(--soft);border-radius:999px;padding:4px 12px;font-size:15px;color:var(--ink)}
+.items span{background:#fff;border:1.5px solid var(--ink);border-radius:999px;padding:4px 14px;font-size:15px;font-weight:700;color:var(--ink)}
 
 .steps{counter-reset:s;margin-top:4px}
 .steps li{list-style:none;position:relative;padding:0 0 20px 52px}
