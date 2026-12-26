@@ -33,8 +33,28 @@
     var fallback = function () { el.innerHTML = '<img class="qr" src="' + QR + '" alt="砥砥 DiDi LINE 官方帳號 QR Code">'; };
     var draw = function () {
       try {
-        var q = qrcode(0, 'L'); q.addData(url); q.make();
-        el.innerHTML = '<img class="qr" style="width:260px;max-width:80%;image-rendering:pixelated" src="' + q.createDataURL(4, 3) + '" alt="用手機 LINE 掃描，打開砥砥的 LINE">';
+        // 可愛版 QR Code：圓點、圓角大方塊、中間放砥砥的山（容錯 Q，中間被山蓋住也掃得到）
+        var q = qrcode(0, 'Q'); q.addData(url); q.make();
+        var n = q.getModuleCount(), ink = '#554740';
+        var lz = Math.floor(n * 0.26); if ((n - lz) % 2) lz++;
+        var l0 = (n - lz) / 2, l1 = l0 + lz;
+        var eye = function (r, c) { return (r < 7 && c < 7) || (r < 7 && c >= n - 7) || (r >= n - 7 && c < 7); };
+        var dots = '';
+        for (var r = 0; r < n; r++) for (var c = 0; c < n; c++) {
+          if (!q.isDark(r, c) || eye(r, c) || (r >= l0 && r < l1 && c >= l0 && c < l1)) continue;
+          dots += '<circle cx="' + (c + 0.5) + '" cy="' + (r + 0.5) + '" r="0.42"/>';
+        }
+        var eyes = [[0, 0], [0, n - 7], [n - 7, 0]].map(function (p) {
+          return '<rect x="' + (p[1] + 0.5) + '" y="' + (p[0] + 0.5) + '" width="6" height="6" rx="1" fill="none" stroke="' + ink + '" stroke-width="1"/>' +
+            '<rect x="' + (p[1] + 2) + '" y="' + (p[0] + 2) + '" width="3" height="3" rx="0.6"/>';
+        }).join('');
+        var lw = lz - 1, lh = lw * 289 / 400;
+        var svg = '<svg role="img" aria-label="用手機 LINE 掃描，打開砥砥的 LINE" viewBox="0 0 ' + n + ' ' + n + '" style="display:block;width:100%;height:auto" xmlns="http://www.w3.org/2000/svg">' +
+          '<g fill="' + ink + '">' + dots + eyes + '</g>' +
+          '<image href="' + LOGO + '" x="' + (l0 + 0.5) + '" y="' + (l0 + (lz - lh) / 2) + '" width="' + lw + '" height="' + lh + '"/></svg>';
+        el.style.textDecoration = 'none';
+        el.innerHTML = '<div style="width:220px;max-width:72%;margin:18px auto 6px;padding:18px;background:#FFFFFF;border:1px solid #D8CCC2;border-radius:16px">' + svg + '</div>' +
+          '<p style="text-align:center;font-size:14px;color:#7A6A63;margin:0 0 8px;text-decoration:none">用手機 LINE 掃描</p>';
       } catch (e) { fallback(); }
     };
     if (window.qrcode) return draw();
@@ -97,7 +117,8 @@
       app.innerHTML = logo() + (/^end/.test(name) ? '' : back()) + screens[name]();
       window.scrollTo(0, 0);
       bind();
-      if (name === 'result' && !MOBILE) qrInto(document.getElementById('qrbox'), LINE_MSG(message()));
+      // 電腦版 QR Code 只帶一句短訊息（點點才不會密密麻麻）；完整答案已經存進試算表
+      if (name === 'result' && !MOBILE) qrInto(document.getElementById('qrbox'), LINE_MSG('我做完' + cfg.shortName + '了'));
     }
 
     // 答案順序每個人隨機（最好的答案不會固定在 A）；「不清楚」這類答案固定放最後。value 仍是原本的序號，分數照算
@@ -146,7 +167,7 @@
         // 需要幫忙就直接加 LINE；不需要的人看完關掉就好
         if (!MOBILE) {
           h += '<div id="cta"><p style="margin-top:28px"><strong>需要砥砥幫忙？用手機 LINE 掃描下面的 QR Code 👇</strong></p>' +
-            '<p class="muted">掃描後會打開砥砥的 LINE，並帶入您的健檢結果，按「傳送」砥砥就收到了。</p>' +
+            '<p class="muted">掃描後會打開砥砥的 LINE，按「傳送」砥砥就收到了。</p>' +
             '<div id="qrbox"></div>' +
             '<div class="actions" style="margin-top:12px"><button type="button" class="btn ghost" data-act="copy">複製我的健檢結果</button></div>' +
             '<p class="muted" style="margin-top:8px">電腦有裝 LINE 的話，也可以複製後貼到砥砥的 LINE 聊天室。</p></div>';
